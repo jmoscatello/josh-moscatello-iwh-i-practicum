@@ -1,58 +1,146 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+/* Global styles */
 
-body, * {
-    font-family: 'Roboto', sans-serif;
-    margin: 0;
-    padding: 0;
+* {
+    box-sizing: border-box;
 }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fa;
+    color: #243447;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* Page headings */
 
 h1 {
-    margin: 1rem;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 24px;
+    color: #213343;
 }
 
-.cards {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
+/* Navigation links */
+
+a {
+    display: inline-block;
+    color: #007a8c;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 24px;
 }
 
-.card {
-    flex-basis: 31%;
-    margin: 1rem 0.4rem;
-    padding: 1rem 0.4rem 2.5rem 0.4rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+a:hover {
+    text-decoration: underline;
 }
 
-.card__email {
-    font-size: 1rem;
+/* Video game table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #dbe2ea;
 }
 
-.form-wrapper {
-    font-size: 18px;
-    max-width: 768px;
-    margin: 2rem auto;
-    padding: 2rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+th {
+    background-color: #213343;
+    color: #ffffff;
+    text-align: left;
+    padding: 16px;
+    font-size: 14px;
 }
 
-label, input {
-    margin-top: 5px;
+td {
+    padding: 16px;
+    border-bottom: 1px solid #dbe2ea;
+    font-size: 15px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+tbody tr:hover {
+    background-color: #edf2f7;
+}
+
+th:last-child,
+td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Add video game form */
+
+form {
+    max-width: 500px;
+    background-color: #ffffff;
+    padding: 28px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+}
+
+label {
     display: block;
-    font-size: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
 }
 
-input[type="text"] {
-    padding: .25rem;
+input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 15px;
 }
 
-input[type="submit"] {
-    background-color: lightgrey;
+input:focus {
+    outline: 2px solid #007a8c;
+    outline-offset: 1px;
+}
+
+/* Submit button */
+
+button {
+    background-color: #ff5c35;
+    color: #ffffff;
     border: none;
-    padding: .375rem 1rem;
-    margin-top: 10px;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d94320;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    form {
+        padding: 20px;
+    }
 }
