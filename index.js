@@ -1,4 +1,5 @@
 require('dotenv').config();
+
 const express = require('express');
 const axios = require('axios');
 const app = express();
@@ -6,28 +7,20 @@ const app = express();
 app.set('view engine', 'pug');
 app.use(express.static(__dirname + '/public'));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
 
-
-// Environment variables
-// Never include the private app access token in the repository.
-
+// HubSpot API configuration
 const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 const CUSTOM_OBJECT_ID = process.env.CUSTOM_OBJECT_ID;
 
+const customObject = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}`;
 
-// ROUTE 1 - Retrieve custom object records from HubSpot
-// and display them on the homepage.
+const headers = {
+    Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+    'Content-Type': 'application/json'
+};
 
+// Route 1: Retrieve and display video game records
 app.get('/', async (req, res) => {
-
-    const customObject = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}`;
-
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    };
-
     try {
         const response = await axios.get(customObject, {
             headers,
@@ -36,13 +29,10 @@ app.get('/', async (req, res) => {
             }
         });
 
-        const data = response.data.results;
-
         res.render('homepage', {
             title: 'Video Games | Integrating With HubSpot I Practicum',
-            data
+            data: response.data.results
         });
-
     } catch (error) {
         console.error(
             'HubSpot API error:',
@@ -54,25 +44,15 @@ app.get('/', async (req, res) => {
     }
 });
 
-
-// ROUTE 2 - Render the custom object form.
-
+// Route 2: Display the video game form
 app.get('/update-cobj', (req, res) => {
-
     res.render('updates', {
         title: 'Update Custom Object Form | Integrating With HubSpot I Practicum'
     });
-
 });
 
-
-// ROUTE 3 - Create a new custom object record in HubSpot
-// using the data submitted through the HTML form.
-
+// Route 3: Create a video game record
 app.post('/update-cobj', async (req, res) => {
-
-    const customObject = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}`;
-
     const newRecord = {
         properties: {
             name: req.body.name,
@@ -81,16 +61,9 @@ app.post('/update-cobj', async (req, res) => {
         }
     };
 
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    };
-
     try {
         await axios.post(customObject, newRecord, { headers });
-
         res.redirect('/');
-
     } catch (error) {
         console.error(
             'HubSpot API error:',
@@ -102,7 +75,5 @@ app.post('/update-cobj', async (req, res) => {
     }
 });
 
-
-// Localhost
-
+// Start the local server
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
